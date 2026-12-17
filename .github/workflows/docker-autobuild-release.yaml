@@ -65,7 +65,6 @@ jobs:
     strategy:
       matrix:
         context: [
-          'iam-reana-sync',
           'iam-rucio-sync',
           'rucio-client',
           'rucio-noise',

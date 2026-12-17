@@ -2,7 +2,6 @@
 
 - `create_rucio_secrets.sh` creates secrets for Rucio. RUN THIS BEFORE APPLYING RUCIO HELM CHARTS.
 - `flux_validate.sh` validates flux-github sync.
-- `jhub_screts.sh` generates the jhub secrets present locally.
 - `manual-fts-x509up.sh` is deprecated and is done via the [Rucio fts-cron](https://github.com/rucio/containers/tree/master/fts-cron) container. VRE still has an old version of renewing proxies as in `update_rucio_proxies.sh`.
 - ` post_cluster_setup.sh` contains indications to set correct URL names after services are up.
 - `rucio_daemon_logs.sh` is a script to print all daemon logs for specific file replications for easy debugging.

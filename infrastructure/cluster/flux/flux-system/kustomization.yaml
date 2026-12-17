@@ -6,23 +6,6 @@ resources:
 patches:
   - patch:  |-
       apiVersion: apps/v1
-      kind: Deployment
-      metadata:
-        name: hub
-        namespace: jhub
-      spec:
-        template:
-          spec:
-            volumes:
-              - name: pvc
-                persistentVolumeClaim:
-                  claimName: jhub-vre-singleuser-preprovisioned-manila-pvc
-    target:
-      kind: Deployment
-      name: hub
-      namespace: jhub
-  - patch:  |-
-      apiVersion: apps/v1
       kind: ConfigMap
       metadata:
         name: eos-csi-dir-etc-eos
