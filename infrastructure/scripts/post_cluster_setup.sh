@@ -20,7 +20,7 @@ do
 done
 
 # ## distribute internet traffic across three worker nodes and set DN host names for rucio services: 
-# ##  vre-rucio.cern.ch (main rucio server), vre-rucio-auth.cern.ch (rucio authentication server), vre-rucio-ui.cern.ch (rucio webui interface), jhub-vre.cern.ch (Jupyterhub with Rucio extension)
+# ##  vre-rucio.cern.ch (main rucio server), vre-rucio-auth.cern.ch (rucio authentication server), vre-rucio-ui.cern.ch (rucio webui interface), jhub-vre.cern.ch (decommissioned Jupyterhub: the alias is kept for the notice page, see flux/decommission)
 openstack server set --property landb-alias=vre-rucio--load-1-,vre-rucio-auth--load-1-,vre-rucio-ui--load-1-,jhub-vre--load-1- cern-vre-bl53fcf4f77h-node-0 
 openstack server set --property landb-alias=vre-rucio--load-2-,vre-rucio-auth--load-2-,vre-rucio-ui--load-2-,jhub-vre--load-2- cern-vre-bl53fcf4f77h-node-1
 openstack server set --property landb-alias=vre-rucio--load-3-,vre-rucio-auth--load-3-,vre-rucio-ui--load-3-,jhub-vre--load-3- cern-vre-bl53fcf4f77h-node-2
@@ -39,8 +39,4 @@ openstack loadbalancer set --tag landb-alias=vre-rucio $LB_ID_MAIN
 openstack loadbalancer set --tag landb-alias=vre-rucio-auth $LB_ID_AUTH
 openstack loadbalancer set --tag landb-alias=vre-rucio-ui $LB_ID_UI
 
-## set reana HA node labels
-kubectl label "${NODE_PREFIX}-3" reana.io/system=infrastructure
-kubectl label "${NODE_PREFIX}-4" reana.io/system=runtimebatch
-kubectl label "${NODE_PREFIX}-5" reana.io/system=runtimejobs
-kubectl label "${NODE_PREFIX}-6" reana.io/system=runtimesessions
+## REANA node labels removed: REANA was decommissioned in December 2026.

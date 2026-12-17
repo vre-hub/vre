@@ -5,7 +5,7 @@
 The Virtual Research Environment developed at CERN.
 
 VRE links: 
- - VRE platform: https://jhub-vre.cern.ch/ 
+ - :warning: The VRE JupyterHub (`jhub-vre.cern.ch`) and REANA (`reana-vre.cern.ch`) services were decommissioned in December 2026. Rucio (`vre-rucio.cern.ch`) is still in operation.
  - Code: https://github.com/vre-hub/vre/ 
  - User documentation: https://vre-hub.github.io/ 
  - Technical documentation: https://github.com/vre-hub/vre/wiki

@@ -1,0 +1,153 @@
+# Placeholder for the decommissioned JupyterHub (jhub-vre.cern.ch) and REANA (reana-vre.cern.ch)
+# services. The DNS aliases still point to the ingress nodes, so users get a notice
+# (HTTP 410) instead of a connection error.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: vre-notice
+  labels:
+    name: vre-notice
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: notice-nginx
+  namespace: vre-notice
+data:
+  default.conf: |
+    # Every request on every path returns HTTP 410 (Gone) with the notice page.
+    # 410 (not 200) makes API clients such as reana-client fail with a clear status.
+    server {
+      listen 8080 default_server;
+      server_name jhub-vre.cern.ch;
+      root /usr/share/nginx/html;
+      location = /gone.html { internal; try_files /jhub.html =404; }
+      location / { return 410; }
+      error_page 410 /gone.html;
+    }
+    server {
+      listen 8080;
+      server_name reana-vre.cern.ch;
+      root /usr/share/nginx/html;
+      location = /gone.html { internal; try_files /reana.html =404; }
+      location / { return 410; }
+      error_page 410 /gone.html;
+    }
+  jhub.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VRE JupyterHub - service decommissioned</title>
+    <style>
+    body{font-family:system-ui,sans-serif;max-width:42rem;margin:4rem auto;padding:0 1rem;line-height:1.5;color:#222}
+    h1{font-size:1.6rem} .box{border-left:4px solid #e66a2d;padding:.5rem 1rem;background:#fdf3ec}
+    </style>
+    </head>
+    <body>
+    <h1>VRE JupyterHub has been decommissioned</h1>
+    <p class="box">The JupyterHub notebook service of the CERN Virtual Research Environment (VRE) is no longer available.
+    This address does not serve any application.</p>
+    <p>Copy your files from your JupyterHub home directory only if you already made a backup. Contact the VRE team to ask about data retention.</p>
+    <p>The VRE Rucio data management service (<code>vre-rucio.cern.ch</code>) is still in operation.</p>
+    <p>Questions: send an email to <a href="mailto:escape-cern-ops@cern.ch">escape-cern-ops@cern.ch</a>
+    or see the <a href="https://vre-hub.github.io/">VRE documentation</a>.</p>
+    </body>
+    </html>
+  reana.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VRE REANA - service decommissioned</title>
+    <style>
+    body{font-family:system-ui,sans-serif;max-width:42rem;margin:4rem auto;padding:0 1rem;line-height:1.5;color:#222}
+    h1{font-size:1.6rem} .box{border-left:4px solid #e66a2d;padding:.5rem 1rem;background:#fdf3ec}
+    </style>
+    </head>
+    <body>
+    <h1>VRE REANA has been decommissioned</h1>
+    <p class="box">The REANA workflow service of the CERN Virtual Research Environment (VRE) is no longer available.
+    This address does not serve any application.</p>
+    <p>The REANA API (<code>REANA_SERVER_URL=https://reana-vre.cern.ch</code>) does not accept requests anymore. To run your workflows, use another REANA instance, for example the CERN REANA service (<code>reana.cern.ch</code>).</p>
+    <p>The VRE Rucio data management service (<code>vre-rucio.cern.ch</code>) is still in operation.</p>
+    <p>Questions: send an email to <a href="mailto:escape-cern-ops@cern.ch">escape-cern-ops@cern.ch</a>
+    or see the <a href="https://vre-hub.github.io/">VRE documentation</a>.</p>
+    </body>
+    </html>
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notice
+  namespace: vre-notice
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: notice
+  template:
+    metadata:
+      labels:
+        app: notice
+    spec:
+      containers:
+        - name: nginx
+          image: nginxinc/nginx-unprivileged:1.27-alpine
+          ports:
+            - containerPort: 8080
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+            limits: {cpu: 100m, memory: 64Mi}
+          volumeMounts:
+            - name: notice
+              mountPath: /etc/nginx/conf.d/default.conf
+              subPath: default.conf
+            - name: notice
+              mountPath: /usr/share/nginx/html/jhub.html
+              subPath: jhub.html
+            - name: notice
+              mountPath: /usr/share/nginx/html/reana.html
+              subPath: reana.html
+      volumes:
+        - name: notice
+          configMap:
+            name: notice-nginx
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: notice
+  namespace: vre-notice
+spec:
+  selector:
+    app: notice
+  ports:
+    - port: 80
+      targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: notice
+  namespace: vre-notice
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: [jhub-vre.cern.ch]
+      secretName: cert-manager-tls-notice-jhub
+    - hosts: [reana-vre.cern.ch]
+      secretName: cert-manager-tls-notice-reana
+  rules:
+    - host: jhub-vre.cern.ch
+      http:
+        paths:
+          - {path: /, pathType: Prefix, backend: {service: {name: notice, port: {number: 80}}}}
+    - host: reana-vre.cern.ch
+      http:
+        paths:
+          - {path: /, pathType: Prefix, backend: {service: {name: notice, port: {number: 80}}}}

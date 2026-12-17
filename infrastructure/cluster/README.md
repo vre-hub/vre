@@ -1,5 +1,7 @@
 # CERN-VRE cluster
 
+> JupyterHub and REANA were decommissioned in December 2026 (see [`flux/decommission`](flux/decommission/README.md)). The sections below about jhub and REANA describe the former setup.
+
 ## Cluster administration
 
 The CERN-VRE cluster is composed of 3 master nodes plus 20 worker nodes, running on the CERN OpenStack instance.
