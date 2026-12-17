@@ -1,10 +1,6 @@
 # Placeholder for the decommissioned JupyterHub (jhub-vre.cern.ch) and REANA (reana-vre.cern.ch)
 # services. The pages point users to the CERN EOSC Node (https://eosc.cern). The DNS aliases still point to the ingress nodes, so users get a notice
 # (HTTP 410) instead of a connection error.
-#
-# The Ingress is NOT here yet: ingress-nginx rejects a second Ingress for the same host and
-# path, and that rejection blocks the whole Flux Kustomization. Add the Ingress in a second
-# change, after Flux has pruned the old jhub and reana namespaces.
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -164,3 +160,27 @@ spec:
   ports:
     - port: 80
       targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: notice
+  namespace: vre-notice
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: [jhub-vre.cern.ch]
+      secretName: cert-manager-tls-notice-jhub
+    - hosts: [reana-vre.cern.ch]
+      secretName: cert-manager-tls-notice-reana
+  rules:
+    - host: jhub-vre.cern.ch
+      http:
+        paths:
+          - {path: /, pathType: Prefix, backend: {service: {name: notice, port: {number: 80}}}}
+    - host: reana-vre.cern.ch
+      http:
+        paths:
+          - {path: /, pathType: Prefix, backend: {service: {name: notice, port: {number: 80}}}}
