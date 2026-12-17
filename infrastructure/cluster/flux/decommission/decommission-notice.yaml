@@ -1,6 +1,10 @@
 # Placeholder for the decommissioned JupyterHub (jhub-vre.cern.ch) and REANA (reana-vre.cern.ch)
-# services. The DNS aliases still point to the ingress nodes, so users get a notice
+# services. The pages point users to the CERN EOSC Node (https://eosc.cern). The DNS aliases still point to the ingress nodes, so users get a notice
 # (HTTP 410) instead of a connection error.
+#
+# The Ingress is NOT here yet: ingress-nginx rejects a second Ingress for the same host and
+# path, and that rejection blocks the whole Flux Kustomization. Add the Ingress in a second
+# change, after Flux has pruned the old jhub and reana namespaces.
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -39,20 +43,36 @@ data:
     <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>VRE JupyterHub - service decommissioned</title>
+    <meta http-equiv="refresh" content="30;url=https://eosc.cern/services">
+    <title>VRE JupyterHub - moved to the CERN EOSC Node</title>
     <style>
     body{font-family:system-ui,sans-serif;max-width:42rem;margin:4rem auto;padding:0 1rem;line-height:1.5;color:#222}
-    h1{font-size:1.6rem} .box{border-left:4px solid #e66a2d;padding:.5rem 1rem;background:#fdf3ec}
+    h1{font-size:1.6rem} h2{font-size:1.15rem;margin-top:2rem}
+    .box{border-left:4px solid #e66a2d;padding:.5rem 1rem;background:#fdf3ec}
+    .btn{display:inline-block;padding:.6rem 1.2rem;background:#0033a0;color:#fff;border-radius:4px;text-decoration:none}
     </style>
     </head>
     <body>
-    <h1>VRE JupyterHub has been decommissioned</h1>
-    <p class="box">The JupyterHub notebook service of the CERN Virtual Research Environment (VRE) is no longer available.
-    This address does not serve any application.</p>
-    <p>Copy your files from your JupyterHub home directory only if you already made a backup. Contact the VRE team to ask about data retention.</p>
-    <p>The VRE Rucio data management service (<code>vre-rucio.cern.ch</code>) is still in operation.</p>
-    <p>Questions: send an email to <a href="mailto:escape-cern-ops@cern.ch">escape-cern-ops@cern.ch</a>
-    or see the <a href="https://vre-hub.github.io/">VRE documentation</a>.</p>
+    <h1>VRE JupyterHub has moved to the CERN EOSC Node</h1>
+    <p class="box">The JupyterHub notebook service of the CERN Virtual Research Environment (VRE) is no longer available at this address.
+    It is now part of the <strong>CERN EOSC Node</strong>.</p>
+    <p><a class="btn" href="https://eosc.cern">Go to eosc.cern</a></p>
+    <p>You go to the EOSC Node services page in 30 seconds.</p>
+
+    <h2>Where to find the service now</h2>
+    <p>Notebooks run on the <strong>CERN VRE</strong> service of the EOSC Node. It uses SWAN (Jupyter notebooks).
+    Open <a href="https://swan-eosc.cern.ch">swan-eosc.cern.ch</a>.
+    Access depends on your sign-in: see the <a href="https://eosc.cern/services">services page</a> of the EOSC Node.</p>
+
+    <h2>What stays the same</h2>
+    <ul>
+    <li>The VRE Rucio data management service (<code>vre-rucio.cern.ch</code>) is still in operation.</li>
+        </ul>
+
+    <h2>Your files and questions</h2>
+    <p>The old service does not copy your files to the new one. Contact the VRE team about your files before you lose access:
+    <a href="mailto:escape-cern-ops@cern.ch">escape-cern-ops@cern.ch</a>.
+    Documentation: <a href="https://vre-hub.github.io/">vre-hub.github.io</a>.</p>
     </body>
     </html>
   reana.html: |
@@ -61,20 +81,37 @@ data:
     <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>VRE REANA - service decommissioned</title>
+    <meta http-equiv="refresh" content="30;url=https://eosc.cern/services">
+    <title>VRE REANA - moved to the CERN EOSC Node</title>
     <style>
     body{font-family:system-ui,sans-serif;max-width:42rem;margin:4rem auto;padding:0 1rem;line-height:1.5;color:#222}
-    h1{font-size:1.6rem} .box{border-left:4px solid #e66a2d;padding:.5rem 1rem;background:#fdf3ec}
+    h1{font-size:1.6rem} h2{font-size:1.15rem;margin-top:2rem}
+    .box{border-left:4px solid #e66a2d;padding:.5rem 1rem;background:#fdf3ec}
+    .btn{display:inline-block;padding:.6rem 1.2rem;background:#0033a0;color:#fff;border-radius:4px;text-decoration:none}
     </style>
     </head>
     <body>
-    <h1>VRE REANA has been decommissioned</h1>
-    <p class="box">The REANA workflow service of the CERN Virtual Research Environment (VRE) is no longer available.
-    This address does not serve any application.</p>
-    <p>The REANA API (<code>REANA_SERVER_URL=https://reana-vre.cern.ch</code>) does not accept requests anymore. To run your workflows, use another REANA instance, for example the CERN REANA service (<code>reana.cern.ch</code>).</p>
-    <p>The VRE Rucio data management service (<code>vre-rucio.cern.ch</code>) is still in operation.</p>
-    <p>Questions: send an email to <a href="mailto:escape-cern-ops@cern.ch">escape-cern-ops@cern.ch</a>
-    or see the <a href="https://vre-hub.github.io/">VRE documentation</a>.</p>
+    <h1>VRE REANA has moved to the CERN EOSC Node</h1>
+    <p class="box">The REANA workflow service of the CERN Virtual Research Environment (VRE) is no longer available at this address.
+    It is now part of the <strong>CERN EOSC Node</strong>.</p>
+    <p><a class="btn" href="https://eosc.cern">Go to eosc.cern</a></p>
+    <p>You go to the EOSC Node services page in 30 seconds.</p>
+
+    <h2>Where to find the service now</h2>
+    <p>Reproducible workflows run on the <strong>REANA</strong> service of the EOSC Node.
+    Find the REANA address and request access on the <a href="https://eosc.cern/services">services page</a> of the EOSC Node.</p>
+    <p>Change <code>REANA_SERVER_URL</code> (and your access token) to the new server address.
+    Do not send requests to <code>reana-vre.cern.ch</code>: it answers with HTTP 410 (Gone).</p>
+
+    <h2>What stays the same</h2>
+    <ul>
+    <li>The VRE Rucio data management service (<code>vre-rucio.cern.ch</code>) is still in operation.</li>
+        </ul>
+
+    <h2>Your files and questions</h2>
+    <p>The old service does not copy your files to the new one. Contact the VRE team about your files before you lose access:
+    <a href="mailto:escape-cern-ops@cern.ch">escape-cern-ops@cern.ch</a>.
+    Documentation: <a href="https://vre-hub.github.io/">vre-hub.github.io</a>.</p>
     </body>
     </html>
 ---
@@ -127,27 +164,3 @@ spec:
   ports:
     - port: 80
       targetPort: 8080
----
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: notice
-  namespace: vre-notice
-  annotations:
-    cert-manager.io/cluster-issuer: letsencrypt
-spec:
-  ingressClassName: nginx
-  tls:
-    - hosts: [jhub-vre.cern.ch]
-      secretName: cert-manager-tls-notice-jhub
-    - hosts: [reana-vre.cern.ch]
-      secretName: cert-manager-tls-notice-reana
-  rules:
-    - host: jhub-vre.cern.ch
-      http:
-        paths:
-          - {path: /, pathType: Prefix, backend: {service: {name: notice, port: {number: 80}}}}
-    - host: reana-vre.cern.ch
-      http:
-        paths:
-          - {path: /, pathType: Prefix, backend: {service: {name: notice, port: {number: 80}}}}
