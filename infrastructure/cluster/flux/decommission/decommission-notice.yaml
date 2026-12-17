@@ -56,9 +56,7 @@ data:
     <p>You go to the EOSC Node services page in 30 seconds.</p>
 
     <h2>Where to find the service now</h2>
-    <p>Notebooks run on the <strong>CERN VRE</strong> service of the EOSC Node. It uses SWAN (Jupyter notebooks).
-    Open <a href="https://swan-eosc.cern.ch">swan-eosc.cern.ch</a>.
-    Access depends on your sign-in: see the <a href="https://eosc.cern/services">services page</a> of the EOSC Node.</p>
+    <p>Open the <a href="https://eosc.cern/services">services page</a> of the CERN EOSC Node.</p>
 
     <h2>What stays the same</h2>
     <ul>
@@ -94,10 +92,8 @@ data:
     <p>You go to the EOSC Node services page in 30 seconds.</p>
 
     <h2>Where to find the service now</h2>
-    <p>Reproducible workflows run on the <strong>REANA</strong> service of the EOSC Node.
-    Find the REANA address and request access on the <a href="https://eosc.cern/services">services page</a> of the EOSC Node.</p>
-    <p>Change <code>REANA_SERVER_URL</code> (and your access token) to the new server address.
-    Do not send requests to <code>reana-vre.cern.ch</code>: it answers with HTTP 410 (Gone).</p>
+    <p>Open the <a href="https://eosc.cern/services">services page</a> of the CERN EOSC Node.</p>
+    <p>Do not send requests to <code>reana-vre.cern.ch</code>: it answers with HTTP 410 (Gone).</p>
 
     <h2>What stays the same</h2>
     <ul>
